@@ -19,11 +19,11 @@ describe("Exploding Sheep", () => {
     await commands.run("/gamerule mobGriefing false");
     await commands.run("/kill @e[type=minecraft:sheep,distance=..16]");
     await commands.run("/kill @e[type=minecraft:item,distance=..16]");
-    await commands.run("/tp @s 0.5 80 0.5 0 20");
 
     await world.clear({ x: -6, y: 79, z: -6 }, { x: 6, y: 84, z: 6 });
     await world.fill({ x: -4, y: 79, z: -4 }, { x: 4, y: 79, z: 4 }, "minecraft:grass_block");
     await world.setBlock({ x: 0, y: 80, z: 2 }, "minecraft:grass");
+    await commands.run("/tp @s 0.5 80 0.5 0 20");
 
     await commands.assert("/summon minecraft:sheep 0 80 2 {NoAI:0b}");
     await commands.assert("/execute if entity @e[type=minecraft:sheep,distance=..8]");
